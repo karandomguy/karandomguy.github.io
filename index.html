@@ -905,7 +905,7 @@
       if (!nx) { nx = finePointer ? 32 : innerWidth / 2; ny = finePointer ? 32 : floorY(); mx = nx; my = ny; }
       el = document.createElement("div"); el.className = "pet"; el.title = `${SPRITES[name][0]} · click to pet, double-click to nap`;
       el.style.left = `${nx - 16}px`; el.style.top = `${ny - 16}px`; el.style.backgroundImage = `url(${SPRITES[name][1]})`;
-      el.addEventListener("click", e => { e.stopPropagation(); hearts(); petted++; petVoice(kind); secret("pet"); if (petted === 10) toast(`${SPRITES[kind][0]} loves you now`); });
+      el.addEventListener("click", e => { e.stopPropagation(); hearts(); petted++; blip(1040, .07); secret("pet"); if (petted === 10) toast(`${SPRITES[kind][0]} loves you now`); });
       el.addEventListener("dblclick", e => { e.stopPropagation(); idleAnim = "sleeping"; idleFrame = 0; idleTime = 11; });
       document.body.appendChild(el);
       if (finePointer) addEventListener("mousemove", track); else addEventListener("pointerdown", tapTarget);
@@ -1143,9 +1143,6 @@ github    <a href="https://github.com/karandomguy" target="_blank" rel="noopener
       pet.start(n); print(`<span class="a">🐾 ${SPRITES[n][0]} released.</span> ${finePointer ? "move your mouse." : "tap anywhere."}`);
     },
     cat: () => cmds.pet([pet.kind ? "off" : "classic"]),
-    meow: () => { meow(1); print(`<span class="a">meow 🐱</span>`); },
-    woof: () => { woof(0); woof(0.24); print(`<span class="a">woof woof 🐶</span>`); },
-    bark: () => cmds.woof(),
     theme: args => { const n = (args[0] || "").toLowerCase(); if (!n) return print(`usage: theme ${Object.keys(THEMES).join(" | ")}`); setTheme(n) ? print(`<span class="a">theme set to ${esc(n)}</span>`) : print(`<span class="e">unknown theme: ${esc(n)}</span>`); },
     sound: args => { const on = (args[0] || (soundOn ? "off" : "on")) === "on"; setSound(on); print(`<span class="m">ui sounds ${on ? "on 🔊" : "off 🔇"}</span>`); },
     snake: () => { print(`<span class="a">snake.exe started.</span> <span class="m">arrows / WASD, esc to quit. hit 5 for a secret.</span>`); inp.blur(); Snake.start(); },
