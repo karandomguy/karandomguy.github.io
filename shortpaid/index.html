@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User guide | ShortPaid</title>
+<meta name="description" content="How to set up and use ShortPaid for Jira to answer retailer deductions.">
+<style>
+  :root { --bg: #0a0e13; --border: #1f2a36; --text: #d7dee7; --muted: #8492a3; --accent: #7ee787; --blue: #79c0ff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace; --sans: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+  nav { font: 14px var(--mono); margin-bottom: 40px; display: flex; flex-wrap: wrap; gap: 20px; }
+  h1 { font-size: 32px; line-height: 1.25; }
+  .date { color: var(--muted); margin: 8px 0 28px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; color: var(--accent); }
+  h3 { font-size: 17px; margin: 20px 0 6px; }
+  p, ul, ol { margin-bottom: 12px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--blue); }
+  code, pre { font: 14px var(--mono); }
+  pre { background: #11171f; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">User guide</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="/">karandomguy</a></nav>
+<h1>ShortPaid user guide</h1>
+<p class="date">ShortPaid for Jira, version 2.0.0. Last updated 19 December 2026.</p>
+<p>Retailers often pay suppliers less than the invoice and call the gap a deduction. ShortPaid checks each deduction against your invoice, purchase order and signed delivery receipt. It tells you what to fight and what to accept, asks other teams for missing proof, drafts the dispute letter and tracks the money you win back. All amounts come from tested rules. AI never decides a cent, and a person approves every letter.</p>
+
+<h2>Set up</h2>
+<ol>
+<li><strong>Have a space ready.</strong> In Jira, click <strong>+</strong> next to <strong>Spaces</strong> and choose the <strong>Kanban</strong> template. Any software or business space works. Service management spaces do not.</li>
+<li><strong>Install the app</strong> from its Atlassian Marketplace listing. Choose your site and accept the permissions.</li>
+<li><strong>Open ShortPaid.</strong> In Jira's left menu, click <strong>Apps</strong>, then <strong>ShortPaid</strong>.</li>
+<li><strong>Pick your space</strong> in the list at the top.</li>
+<li>To try it first, click <strong>Load sample data</strong>. It adds 10 invented claims. Click <strong>Remove sample data</strong> to take them away again.</li>
+</ol>
+
+<h2>Add claims</h2>
+<h3>Import a report</h3>
+<p>Click <strong>Import report</strong>, then upload or paste the deduction report from the retailer's portal as CSV. Required columns are <code>retailer</code>, <code>claim number</code>, <code>invoice number</code>, <code>sku</code>, <code>qty</code> and <code>amount</code>. Optional columns are <code>reason</code>, <code>claimed price</code>, <code>date</code>, <code>dispute by</code>, <code>invoice qty</code> and <code>invoice price</code>.</p>
+<pre>retailer,claim number,invoice number,sku,qty,amount,reason
+Northlane Stores,NL-5521,INV-1043,HAT-WOOL,20,800.00,shortage</pre>
+<p>Click <strong>Check report</strong> to see what will happen to each claim before anything is added. Claims that are already in Jira are skipped. You can add up to 50 claims at a time.</p>
+<h3>Add one claim</h3>
+<p>Click <strong>New claim</strong>, fill in the form and click <strong>Add claim</strong>. <strong>Fill in an example</strong> shows what each field expects.</p>
+<h3>Dispute windows</h3>
+<p>Click <strong>Dispute windows</strong> to set how many days each retailer gives you to dispute. ShortPaid then fills in the deadline for every claim from that retailer.</p>
+
+<h2>Work a claim</h2>
+<ol>
+<li>Open the claim. The ShortPaid panel shows the answer, for example <strong>Fight 12 cases, accept 8</strong>, and the proof behind it. If the panel is not shown, click <strong>Apps</strong> near the ticket's title and choose ShortPaid.</li>
+<li>If proof is missing, click <strong>Ask warehouse</strong> (or the team named). ShortPaid creates a linked task for that team. When they add the proof, the answer updates and the task closes. On the ShortPaid page, <strong>Ask for all missing proof</strong> does this for every claim at once.</li>
+<li>Read the <strong>Dispute letter</strong>, edit the wording if you want, and click <strong>Approve letter</strong>. ShortPaid refuses a letter that asks for an amount the claim does not support. The approved letter is saved as a comment. ShortPaid does not send anything to the retailer.</li>
+<li>When the retailer answers, record the result: <strong>Paid back</strong>, <strong>Paid part</strong> or <strong>Refused</strong>. <strong>Change result</strong> undoes it.</li>
+</ol>
+<p>Every claim shows a <strong>Next step</strong>, and the ShortPaid page warns you about claims due within 7 days. Once a day, ShortPaid adds a comment to claims that are 3 days or less from their deadline and still need action.</p>
+
+<h2>See why you lose money</h2>
+<p>The <strong>Why you lose money</strong> tab shows how much each cause costs you, which mistakes are your own to fix, and how often each retailer makes wrong claims.</p>
+
+<h2>Optional: Rovo agent</h2>
+<p>On sites with Rovo chat, click <strong>Ask the ShortPaid agent</strong>. It can tell you which claims to fight first and what proof you are still waiting for, and it can draft friendlier letter wording. It asks before saving, and it cannot approve letters or record results. Only a person can do that.</p>
+
+<h2>If something looks wrong</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>ShortPaid is not in the Apps menu</td><td>Refresh Jira, and check that the app is installed on this site</td></tr>
+<tr><td>Your space is not in the list</td><td>It is probably a service management space. Create one with the Kanban template</td></tr>
+<tr><td>"This space may have extra required fields"</td><td>Use a new Kanban space, which has none</td></tr>
+<tr><td>A claim has no ShortPaid panel</td><td>Click <strong>Apps</strong> near the ticket's title and choose ShortPaid</td></tr>
+</table>
+
+<h2>Support</h2>
+<p>Email <a href="mailto:karanb1314@gmail.com">karanb1314@gmail.com</a>. See also the <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms of service</a>.</p>
+</main>
+</body>
+</html>
